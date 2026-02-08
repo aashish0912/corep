@@ -1,0 +1,86 @@
+{
+  "version": "1.0",
+  "source": "PRA Rulebook / CRR",
+  "sections": [
+    {
+      "id": "CRR-26",
+      "title": "Common Equity Tier 1 Items",
+      "article": "Article 26 CRR",
+      "content": "Common Equity Tier 1 items consist of: (a) capital instruments, provided that the conditions laid down in Article 28 are met; (b) share premium accounts related to the instruments referred to in point (a); (c) retained earnings; (d) accumulated other comprehensive income; (e) other reserves; (f) funds for general banking risk.",
+      "keywords": ["CET1", "capital instruments", "share premium", "retained earnings", "reserves"],
+      "template_rows": ["010", "020", "130", "180"]
+    },
+    {
+      "id": "CRR-28",
+      "title": "Capital Instruments Eligibility for CET1",
+      "article": "Article 28 CRR",
+      "content": "Capital instruments qualify as Common Equity Tier 1 instruments only if all the following conditions are met: (a) the instruments are issued directly by the institution with the prior approval of the owners; (b) the instruments are paid up and their purchase is not funded directly or indirectly by the institution; (c) the instruments are perpetual; (d) the principal amount of the instruments may not be reduced or repaid, except in specific circumstances.",
+      "keywords": ["CET1", "capital instruments", "perpetual", "paid up", "eligibility"],
+      "template_rows": ["010"]
+    },
+    {
+      "id": "CRR-36",
+      "title": "Deductions from CET1 Items",
+      "article": "Article 36 CRR",
+      "content": "Institutions shall deduct the following from Common Equity Tier 1 items: (a) losses for the current financial year; (b) intangible assets; (c) deferred tax assets that rely on future profitability; (d) defined benefit pension fund assets; (e) direct, indirect and synthetic holdings of own CET1 instruments; (f) significant investments in financial sector entities.",
+      "keywords": ["CET1", "deductions", "intangible assets", "goodwill", "deferred tax", "pension"],
+      "template_rows": ["180", "300", "320", "340", "370"]
+    },
+    {
+      "id": "CRR-37",
+      "title": "Deduction of Intangible Assets",
+      "article": "Article 37 CRR",
+      "content": "Institutions shall determine the amount of intangible assets to be deducted in accordance with the following: (a) the amount to be deducted shall be reduced by the amount of associated deferred tax liabilities which would be extinguished if the intangible assets became impaired or were derecognised.",
+      "keywords": ["intangible assets", "goodwill", "deduction", "deferred tax liability"],
+      "template_rows": ["300", "320"]
+    },
+    {
+      "id": "CRR-51",
+      "title": "Additional Tier 1 Capital",
+      "article": "Article 51 CRR",
+      "content": "Additional Tier 1 capital consists of: (a) capital instruments, where the conditions laid down in Article 52 are met; (b) the share premium accounts related to the instruments referred to in point (a).",
+      "keywords": ["AT1", "Additional Tier 1", "capital instruments", "hybrid"],
+      "template_rows": ["530", "540", "550"]
+    },
+    {
+      "id": "CRR-52",
+      "title": "AT1 Instruments Eligibility",
+      "article": "Article 52 CRR",
+      "content": "Capital instruments qualify as Additional Tier 1 instruments only where the following conditions are met: (a) the instruments are issued and paid up; (b) the instruments are not purchased by the institution or its subsidiaries; (c) the instruments are perpetual and do not contain incentives to redeem; (d) the instruments may be called, redeemed or repurchased only after a minimum of five years.",
+      "keywords": ["AT1", "eligibility", "perpetual", "write-down", "conversion"],
+      "template_rows": ["540", "550"]
+    },
+    {
+      "id": "CRR-62",
+      "title": "Tier 2 Capital",
+      "article": "Article 62 CRR",
+      "content": "Tier 2 capital consists of: (a) capital instruments and subordinated loans, where the conditions laid down in Article 63 are met; (b) the share premium accounts related to instruments referred to in point (a); (c) general credit risk adjustments.",
+      "keywords": ["T2", "Tier 2", "subordinated loans", "capital instruments"],
+      "template_rows": ["750", "760", "770"]
+    },
+    {
+      "id": "CRR-63",
+      "title": "T2 Instruments Eligibility",
+      "article": "Article 63 CRR",
+      "content": "Capital instruments and subordinated loans qualify as Tier 2 instruments where: (a) the instruments are issued or subordinated loans are raised and fully paid up; (b) the instruments or subordinated loans are not purchased or raised by the institution; (c) the maturity of the instruments is at least five years; (d) the instruments may be called or repaid only after minimum five years.",
+      "keywords": ["T2", "Tier 2", "subordinated", "maturity", "eligibility"],
+      "template_rows": ["760", "770"]
+    },
+    {
+      "id": "CRR-92",
+      "title": "Own Funds Requirements",
+      "article": "Article 92 CRR",
+      "content": "Institutions shall at all times satisfy the following own funds requirements: (a) a Common Equity Tier 1 capital ratio of 4.5%; (b) a Tier 1 capital ratio of 6%; (c) a total capital ratio of 8%. The ratios are calculated as own funds divided by total risk exposure amount.",
+      "keywords": ["capital ratios", "CET1 ratio", "Tier 1 ratio", "total capital ratio", "4.5%", "6%", "8%"],
+      "template_rows": ["200", "530", "880"]
+    },
+    {
+      "id": "PRA-SS-3-21",
+      "title": "PRA Supervisory Statement on Own Funds",
+      "article": "SS3/21",
+      "content": "The PRA expects firms to maintain own funds in excess of the minimum requirements to provide a buffer against unexpected losses. Firms should ensure accurate reporting of own funds components in COREP returns, with particular attention to the classification of capital instruments.",
+      "keywords": ["PRA", "own funds", "buffer", "supervisory statement", "COREP"],
+      "template_rows": ["010", "200", "530", "880"]
+    }
+  ]
+}

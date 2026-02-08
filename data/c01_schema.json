@@ -1,0 +1,201 @@
+{
+    "template_id": "C01.00",
+    "template_name": "Own Funds (CA1)",
+    "version": "EBA Taxonomy 3.0",
+    "sections": [
+        {
+            "id": "CET1",
+            "name": "Common Equity Tier 1 Capital",
+            "rows": [
+                {
+                    "row_id": "010",
+                    "label": "Capital instruments eligible as CET1 Capital",
+                    "type": "input",
+                    "data_type": "monetary",
+                    "tier": "CET1"
+                },
+                {
+                    "row_id": "020",
+                    "label": "Share premium",
+                    "type": "input",
+                    "data_type": "monetary",
+                    "tier": "CET1"
+                },
+                {
+                    "row_id": "130",
+                    "label": "Retained earnings",
+                    "type": "input",
+                    "data_type": "monetary",
+                    "tier": "CET1"
+                },
+                {
+                    "row_id": "180",
+                    "label": "Accumulated other comprehensive income",
+                    "type": "input",
+                    "data_type": "monetary",
+                    "tier": "CET1"
+                },
+                {
+                    "row_id": "200",
+                    "label": "CET1 Capital before regulatory adjustments",
+                    "type": "calculated",
+                    "formula": "010 + 020 + 130 + 180",
+                    "tier": "CET1"
+                },
+                {
+                    "row_id": "300",
+                    "label": "Intangible assets (net of tax)",
+                    "type": "input",
+                    "data_type": "monetary",
+                    "tier": "CET1_DEDUCTION"
+                },
+                {
+                    "row_id": "320",
+                    "label": "Goodwill",
+                    "type": "input",
+                    "data_type": "monetary",
+                    "tier": "CET1_DEDUCTION"
+                },
+                {
+                    "row_id": "340",
+                    "label": "Deferred tax assets",
+                    "type": "input",
+                    "data_type": "monetary",
+                    "tier": "CET1_DEDUCTION"
+                },
+                {
+                    "row_id": "500",
+                    "label": "Total regulatory adjustments to CET1",
+                    "type": "calculated",
+                    "formula": "300 + 340",
+                    "tier": "CET1_DEDUCTION"
+                },
+                {
+                    "row_id": "510",
+                    "label": "CET1 Capital",
+                    "type": "calculated",
+                    "formula": "200 - 500",
+                    "tier": "CET1_TOTAL"
+                }
+            ]
+        },
+        {
+            "id": "AT1",
+            "name": "Additional Tier 1 Capital",
+            "rows": [
+                {
+                    "row_id": "530",
+                    "label": "AT1 Capital",
+                    "type": "calculated",
+                    "formula": "540 - AT1_DEDUCTIONS",
+                    "tier": "AT1_TOTAL"
+                },
+                {
+                    "row_id": "540",
+                    "label": "Capital instruments eligible as AT1 Capital",
+                    "type": "input",
+                    "data_type": "monetary",
+                    "tier": "AT1"
+                },
+                {
+                    "row_id": "550",
+                    "label": "Paid up capital instruments (AT1)",
+                    "type": "input",
+                    "data_type": "monetary",
+                    "tier": "AT1"
+                }
+            ]
+        },
+        {
+            "id": "T1",
+            "name": "Tier 1 Capital",
+            "rows": [
+                {
+                    "row_id": "710",
+                    "label": "Tier 1 Capital",
+                    "type": "calculated",
+                    "formula": "510 + 530",
+                    "tier": "T1_TOTAL"
+                }
+            ]
+        },
+        {
+            "id": "T2",
+            "name": "Tier 2 Capital",
+            "rows": [
+                {
+                    "row_id": "750",
+                    "label": "T2 Capital",
+                    "type": "calculated",
+                    "formula": "760 - T2_DEDUCTIONS",
+                    "tier": "T2_TOTAL"
+                },
+                {
+                    "row_id": "760",
+                    "label": "Capital instruments eligible as T2 Capital",
+                    "type": "input",
+                    "data_type": "monetary",
+                    "tier": "T2"
+                },
+                {
+                    "row_id": "770",
+                    "label": "Paid up capital instruments (T2)",
+                    "type": "input",
+                    "data_type": "monetary",
+                    "tier": "T2"
+                }
+            ]
+        },
+        {
+            "id": "TOTAL",
+            "name": "Total Capital",
+            "rows": [
+                {
+                    "row_id": "880",
+                    "label": "Total Capital",
+                    "type": "calculated",
+                    "formula": "710 + 750",
+                    "tier": "TOTAL"
+                }
+            ]
+        }
+    ],
+    "validation_rules": [
+        {
+            "id": "V001",
+            "description": "CET1 capital instruments must be non-negative",
+            "rule": "row_010 >= 0",
+            "severity": "ERROR"
+        },
+        {
+            "id": "V002",
+            "description": "Total Capital must equal CET1 + AT1 + T2",
+            "rule": "row_880 == row_510 + row_530 + row_750",
+            "severity": "ERROR"
+        },
+        {
+            "id": "V003",
+            "description": "Goodwill must be subset of intangible assets",
+            "rule": "row_320 <= row_300",
+            "severity": "WARNING"
+        },
+        {
+            "id": "V004",
+            "description": "CET1 ratio minimum 4.5%",
+            "rule": "cet1_ratio >= 0.045",
+            "severity": "INFO"
+        },
+        {
+            "id": "V005",
+            "description": "Tier 1 ratio minimum 6%",
+            "rule": "t1_ratio >= 0.06",
+            "severity": "INFO"
+        },
+        {
+            "id": "V006",
+            "description": "Total capital ratio minimum 8%",
+            "rule": "total_ratio >= 0.08",
+            "severity": "INFO"
+        }
+    ]
+}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COREP Reporting Assistant | PRA C01.00 Own Funds</title>
+    <meta name="description"
+        content="LLM-assisted regulatory reporting tool for UK PRA COREP C01.00 Own Funds template">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <path d="M9 9h6M9 12h6M9 15h4" />
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>COREP Assistant</h1>
+                        <span class="subtitle">PRA C01.00 Own Funds Template</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="exportBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18"
+                            height="18">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                        </svg>
+                        Export PDF
+                    </button>
+                    <button class="btn btn-ghost" id="themeToggle">
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5" />
+                            <path
+                                d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                        </svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel - Input -->
+            <aside class="input-panel">
+                <div class="panel-header">
+                    <h2>Query Input</h2>
+                    <p>Describe your reporting scenario</p>
+                </div>
+
+                <form id="queryForm" class="query-form">
+                    <div class="form-group">
+                        <label for="question">Question</label>
+                        <textarea id="question" name="question" rows="3"
+                            placeholder="What would you like to know about COREP reporting?" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="scenario">Scenario Description</label>
+                        <textarea id="scenario" name="scenario" rows="5"
+                            placeholder="Describe your bank's capital position, e.g., 'Bank has £500M in ordinary shares, £50M share premium...'"
+                            required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rwa">Risk Weighted Assets (£M) <span class="optional">(Optional)</span></label>
+                        <input type="number" id="rwa" name="rwa" placeholder="e.g., 8000" min="0">
+                        <span class="help-text">Required for capital ratio validation</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+                        <span class="btn-text">Generate Report</span>
+                        <span class="btn-loading">
+                            <svg class="spinner" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none"
+                                    stroke-linecap="round" />
+                            </svg>
+                            Processing...
+                        </span>
+                    </button>
+                </form>
+
+                <!-- Sample Scenarios -->
+                <div class="sample-scenarios">
+                    <h3>Sample Scenarios</h3>
+                    <div class="scenarios-list" id="scenariosList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center Panel - Template -->
+            <section class="template-panel">
+                <div class="panel-header">
+                    <h2>C01.00 Own Funds Template</h2>
+                    <div class="template-meta" id="templateMeta"></div>
+                </div>
+
+                <div class="template-container" id="templateContainer">
+                    <!-- Charts Section (Hidden initially) -->
+                    <div class="charts-section" id="chartsSection" style="display: none;">
+                        <div class="chart-container">
+                            <h4>Capital Composition</h4>
+                            <canvas id="compositionChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h4>Capital Ratios</h4>
+                            <div class="chart-wrapper">
+                                <canvas id="ratiosChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <path d="M3 9h18M9 21V9" />
+                            </svg>
+                        </div>
+                        <h3>No Data Yet</h3>
+                        <p>Enter a question and scenario description to generate template values</p>
+                    </div>
+
+                    <!-- Template content will be injected here -->
+                    <div id="templateContent"></div>
+                </div>
+
+                <!-- Validation Panel -->
+                <div class="validation-panel" id="validationPanel" style="display: none;">
+                    <div class="validation-header">
+                        <h3>Validation Results</h3>
+                        <div class="validation-summary" id="validationSummary"></div>
+                    </div>
+                    <div class="validation-list" id="validationList"></div>
+                </div>
+            </section>
+
+
+            <!-- Right Panel - Audit Trail -->
+            <aside class="audit-panel">
+                <div class="panel-header">
+                    <h2>Audit Trail</h2>
+                    <p>Regulatory justifications</p>
+                </div>
+
+                <div class="audit-container" id="auditContainer">
+                    <div class="empty-state small">
+                        <p>Audit entries will appear here after processing</p>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="summary-section" id="summarySection" style="display: none;">
+                    <h3>Summary</h3>
+                    <p id="summaryText"></p>
+                </div>
+
+                <!-- Warnings -->
+                <div class="warnings-section" id="warningsSection" style="display: none;">
+                    <h3>Warnings</h3>
+                    <ul id="warningsList"></ul>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>COREP Reporting Assistant Prototype | PRA Rulebook & EBA Taxonomy 3.0</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+
+</html>

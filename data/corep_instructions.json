@@ -1,0 +1,137 @@
+{
+    "template": "C01.00",
+    "name": "Own Funds",
+    "frequency": "Quarterly",
+    "instructions": [
+        {
+            "row_id": "010",
+            "label": "Capital instruments eligible as CET1 Capital",
+            "instruction": "Report the amount of paid up capital instruments that meet the eligibility criteria set out in Article 28 CRR. This includes ordinary shares and other instruments classified as equity under the applicable accounting framework.",
+            "article_ref": "Article 26(1)(a), Article 28 CRR",
+            "validation": "Must be >= 0"
+        },
+        {
+            "row_id": "020",
+            "label": "Share premium",
+            "instruction": "Report share premium accounts related to CET1 capital instruments. This represents the amount received in excess of the nominal value of the capital instruments.",
+            "article_ref": "Article 26(1)(b) CRR",
+            "validation": "Must be >= 0"
+        },
+        {
+            "row_id": "130",
+            "label": "Retained earnings",
+            "instruction": "Report retained earnings verified by the statutory auditor. Include profits and losses brought forward as determined in accordance with the applicable accounting standard.",
+            "article_ref": "Article 26(1)(c) CRR",
+            "validation": "Can be positive or negative"
+        },
+        {
+            "row_id": "180",
+            "label": "Accumulated other comprehensive income",
+            "instruction": "Report accumulated other comprehensive income (AOCI). This includes revaluation reserves, fair value reserves, and other items of comprehensive income accumulated in equity.",
+            "article_ref": "Article 26(1)(d) CRR",
+            "validation": "Can be positive or negative"
+        },
+        {
+            "row_id": "200",
+            "label": "CET1 Capital before regulatory adjustments",
+            "instruction": "Sum of rows 010 + 020 + 130 + 180 plus other CET1 items. This represents total CET1 capital before applying deductions under Articles 36-49 CRR.",
+            "article_ref": "Article 26 CRR",
+            "validation": "Calculated field",
+            "formula": "SUM(010, 020, 130, 180)"
+        },
+        {
+            "row_id": "300",
+            "label": "Intangible assets (net of related tax liability)",
+            "instruction": "Report the amount of intangible assets to be deducted from CET1, net of any associated deferred tax liabilities. This includes goodwill (row 320) and other intangible assets.",
+            "article_ref": "Article 36(1)(b), Article 37 CRR",
+            "validation": "Must be >= 0, deducted from CET1"
+        },
+        {
+            "row_id": "320",
+            "label": "Goodwill",
+            "instruction": "Report the amount of goodwill included in intangible assets. Goodwill must be deducted from CET1 capital net of associated deferred tax liabilities.",
+            "article_ref": "Article 36(1)(b), Article 37 CRR",
+            "validation": "Must be >= 0, subset of row 300"
+        },
+        {
+            "row_id": "340",
+            "label": "Deferred tax assets dependent on future profitability",
+            "instruction": "Report deferred tax assets that rely on future profitability, excluding those arising from temporary differences. These must be deducted from CET1 capital.",
+            "article_ref": "Article 36(1)(c) CRR",
+            "validation": "Must be >= 0"
+        },
+        {
+            "row_id": "500",
+            "label": "Total regulatory adjustments to CET1",
+            "instruction": "Sum of all regulatory adjustments (deductions and filters) applied to CET1 capital. This is the total amount deducted from row 200.",
+            "article_ref": "Articles 36-49 CRR",
+            "validation": "Calculated field"
+        },
+        {
+            "row_id": "510",
+            "label": "CET1 Capital",
+            "instruction": "CET1 Capital after regulatory adjustments. Calculate as row 200 minus row 500. This is the final CET1 capital figure.",
+            "article_ref": "Article 50 CRR",
+            "validation": "Row 200 - Row 500",
+            "formula": "200 - 500"
+        },
+        {
+            "row_id": "530",
+            "label": "AT1 Capital",
+            "instruction": "Total Additional Tier 1 capital. Sum of AT1 instruments (row 540) plus related items, minus AT1 deductions.",
+            "article_ref": "Article 61 CRR",
+            "validation": "Calculated field"
+        },
+        {
+            "row_id": "540",
+            "label": "Capital instruments eligible as AT1 Capital",
+            "instruction": "Report capital instruments that meet AT1 eligibility criteria under Article 52 CRR. These are typically hybrid instruments with loss absorption features.",
+            "article_ref": "Article 51(a), Article 52 CRR",
+            "validation": "Must be >= 0"
+        },
+        {
+            "row_id": "550",
+            "label": "Paid up capital instruments (AT1)",
+            "instruction": "Report the paid-up amount of AT1 capital instruments. These instruments must be perpetual and contain write-down or conversion features.",
+            "article_ref": "Article 52(1)(a) CRR",
+            "validation": "Must be >= 0"
+        },
+        {
+            "row_id": "710",
+            "label": "Tier 1 Capital",
+            "instruction": "Total Tier 1 capital. Calculate as CET1 Capital (row 510) plus AT1 Capital (row 530).",
+            "article_ref": "Article 25 CRR",
+            "validation": "Row 510 + Row 530",
+            "formula": "510 + 530"
+        },
+        {
+            "row_id": "750",
+            "label": "T2 Capital",
+            "instruction": "Total Tier 2 capital after deductions. Sum of T2 instruments minus applicable deductions.",
+            "article_ref": "Article 71 CRR",
+            "validation": "Calculated field"
+        },
+        {
+            "row_id": "760",
+            "label": "Capital instruments eligible as T2 Capital",
+            "instruction": "Report capital instruments and subordinated loans meeting T2 eligibility criteria under Article 63 CRR.",
+            "article_ref": "Article 62(a), Article 63 CRR",
+            "validation": "Must be >= 0"
+        },
+        {
+            "row_id": "770",
+            "label": "Paid up capital instruments (T2)",
+            "instruction": "Report the paid-up amount of T2 capital instruments and subordinated loans with original maturity of at least 5 years.",
+            "article_ref": "Article 63(1)(a) CRR",
+            "validation": "Must be >= 0"
+        },
+        {
+            "row_id": "880",
+            "label": "Total Capital",
+            "instruction": "Total own funds. Calculate as Tier 1 Capital (row 710) plus T2 Capital (row 750). This is the total regulatory capital.",
+            "article_ref": "Article 72 CRR",
+            "validation": "Row 710 + Row 750",
+            "formula": "710 + 750"
+        }
+    ]
+}
